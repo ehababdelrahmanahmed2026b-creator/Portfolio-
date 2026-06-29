@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ehab Abdelrahman | Portfolio</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error-container": "#93000a",
+                    "on-tertiary-container": "#a5a8aa",
+                    "on-primary-fixed-variant": "#37485b",
+                    "on-tertiary-fixed": "#191c1e",
+                    "surface-dim": "#d4d9ed",
+                    "secondary-fixed": "#b7eaff",
+                    "surface-variant": "#dde2f6",
+                    "secondary": "#00677f",
+                    "surface-tint": "#4f6073",
+                    "secondary-container": "#00ccf9",
+                    "error": "#ba1a1a",
+                    "inverse-on-surface": "#edf0ff",
+                    "tertiary-fixed-dim": "#c4c7c9",
+                    "tertiary-container": "#3a3d3f",
+                    "inverse-surface": "#2a303f",
+                    "on-secondary-container": "#005266",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container": "#e9edff",
+                    "surface-container-highest": "#dde2f6",
+                    "outline-variant": "#c4c6cd",
+                    "background": "#faf8ff",
+                    "surface-container-high": "#e2e8fc",
+                    "on-surface-variant": "#43474c",
+                    "tertiary-fixed": "#e0e3e5",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-low": "#f1f3ff",
+                    "on-secondary": "#ffffff",
+                    "primary-container": "#2d3e50",
+                    "on-primary": "#ffffff",
+                    "on-tertiary-fixed-variant": "#444749",
+                    "surface": "#faf8ff",
+                    "error-container": "#ffdad6",
+                    "on-background": "#151b29",
+                    "secondary-fixed-dim": "#4cd6ff",
+                    "outline": "#74777d",
+                    "surface-bright": "#faf8ff",
+                    "primary-fixed": "#d2e4fb",
+                    "on-primary-container": "#97a9be",
+                    "inverse-primary": "#b6c8df",
+                    "on-error": "#ffffff",
+                    "tertiary": "#242729",
+                    "on-secondary-fixed": "#001f28",
+                    "primary-fixed-dim": "#b6c8df",
+                    "primary": "#172839",
+                    "on-surface": "#151b29",
+                    "on-primary-fixed": "#0a1d2d",
+                    "on-secondary-fixed-variant": "#004e60"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "sm": "8px",
+                    "base": "4px",
+                    "xxl": "80px",
+                    "xs": "4px",
+                    "xl": "40px",
+                    "container-max": "1200px",
+                    "gutter": "24px",
+                    "lg": "24px",
+                    "md": "16px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Hanken Grotesk"],
+                    "display-lg-mobile": ["Hanken Grotesk"],
+                    "headline-sm": ["Hanken Grotesk"],
+                    "label-caps": ["JetBrains Mono"],
+                    "display-lg": ["Hanken Grotesk"],
+                    "body-lg": ["Inter"],
+                    "code-snippet": ["JetBrains Mono"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["30px", {"lineHeight": "38px", "fontWeight": "600"}],
+                    "display-lg-mobile": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "code-snippet": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .dot-grid {
+            background-image: radial-gradient(circle, #cbd5e1 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid #E2E8F0;
+        }
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease-out;
+        }
+        .reveal-on-scroll.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md selection:bg-secondary-container selection:text-on-secondary-container">
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 w-full z-50 bg-surface border-b border-outline-variant flex justify-between items-center px-lg py-md max-w-container-max mx-auto left-0 right-0">
+<div class="text-headline-sm font-bold text-primary">Ehab.Analytics</div>
+<div class="hidden md:flex gap-xl">
+<a class="font-body-md text-secondary border-b-2 border-secondary pb-1 cursor-pointer" href="#home">Home</a>
+<a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors duration-200 cursor-pointer" href="#summary">Summary</a>
+<a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors duration-200 cursor-pointer" href="#stack">Stack</a>
+<a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors duration-200 cursor-pointer" href="#projects">Projects</a>
+<a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors duration-200 cursor-pointer" href="#contact">Contact</a>
+</div>
+<button class="bg-primary text-on-primary px-md py-sm font-label-caps uppercase tracking-wider rounded-lg transition-all active:scale-95">Download CV</button>
+</nav>
+<main>
+<!-- Hero Section -->
+<section class="relative pt-xxl pb-xxl px-lg overflow-hidden flex items-center min-h-screen" id="home">
+<div class="absolute inset-0 dot-grid opacity-20 -z-10"></div>
+
+<div class="max-w-container-max mx-auto w-full grid grid-cols-1 md:grid-cols-12 gap-gutter items-center">
+<div class="md:col-span-8">
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-md leading-tight">
+                        Ehab Abdelrahman: Bridging Mathematical Logic with <span class="text-secondary">Data-Driven Results.</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-xl max-w-2xl">
+                        Data Analytics &amp; Engineering Enthusiast | Mathematics Student at University of Khartoum | IBM Certified Professional.
+                    </p>
+<div class="flex flex-wrap gap-md">
+<a class="inline-flex items-center gap-sm bg-primary text-on-primary px-xl py-md font-label-caps rounded transition-all hover:bg-primary-container" href="#projects">
+                            View Projects
+                            <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</a>
+<div class="flex items-center gap-sm px-md py-sm border border-outline rounded font-label-caps text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">verified</span>
+                            IBM CERTIFIED
+                        </div>
+</div>
+</div>
+<div class="md:col-span-4 hidden md:block">
+<div class="relative w-full aspect-square border border-outline-variant p-md">
+<div class="absolute -top-4 -left-4 w-12 h-12 border-t-2 border-l-2 border-secondary"></div>
+<div class="absolute -bottom-4 -right-4 w-12 h-12 border-b-2 border-r-2 border-secondary"></div>
+<img class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700" data-alt="A professional, high-end corporate headshot of a young male professional in a minimalist setting. He is wearing a modern charcoal suit with a crisp white shirt. The background is a soft-focus architectural glass wall with bright, natural lighting. The overall style is clean, technical, and authoritative, using a cool blue and slate color palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnJV_X1QV34J4zC1mHT8i19P3ih-ie0YUoyEkqR3ed8PCtwzbkj1M5yIh0RQvmAzANhq9SZKC1kRq6jcSTPVdn9jx4sEI31YQGel8j809kbOtjXlqMJ_nb8QaKF7uHQIla3NqEpf8sstlaS_3h6jLS_O63-JopbwPvBomU5Lifomc1pigLTbdI8HSA3OoNkISCcTPucOdFwcylBXcCJLMpnazlyJb2Op5j8o0G0X9yxdrVWjbMHG1fu3h3LyjqD-vU0zIqbJIgEkE"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Professional Summary -->
+<section class="py-xxl px-lg bg-surface-container-low" id="summary">
+<div class="max-w-container-max mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<div class="md:col-span-4">
+<div class="font-label-caps text-secondary mb-sm">— PROFESSIONAL SUMMARY</div>
+<h2 class="font-headline-md text-headline-md text-primary">The Mathematical Advantage</h2>
+</div>
+<div class="md:col-span-8">
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+                            Mathematical scientist in training with a deep passion for unlocking business value through data engineering and predictive analytics. Combining a rigorous mathematical background with advanced technical certifications to deliver actionable insights.
+                        </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Technical Stack & Expertise -->
+<section class="py-xxl px-lg" id="stack">
+<div class="max-w-container-max mx-auto">
+<div class="text-center mb-xxl">
+<div class="font-label-caps text-secondary mb-sm">TECHNICAL ARCHITECTURE</div>
+<h2 class="font-headline-md text-headline-md text-primary">Tooling &amp; Competencies</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-xl">
+<!-- Languages & Tools -->
+<div class="p-xl border border-outline-variant bg-surface group hover:border-secondary transition-colors">
+<div class="mb-lg flex justify-between items-start">
+<span class="material-symbols-outlined text-[32px] text-primary" style="font-variation-settings: 'FILL' 1;">terminal</span>
+<span class="font-label-caps text-on-surface-variant">01</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-md">Languages &amp; Tools</h3>
+<div class="flex flex-wrap gap-xs">
+<span class="px-sm py-1 bg-surface-container text-on-surface font-code-snippet rounded border border-outline-variant">Python</span>
+<span class="px-sm py-1 bg-surface-container text-on-surface font-code-snippet rounded border border-outline-variant">SQL</span>
+<span class="px-sm py-1 bg-surface-container text-on-surface font-code-snippet rounded border border-outline-variant">Excel (Advanced)</span>
+<span class="px-sm py-1 bg-surface-container text-on-surface font-code-snippet rounded border border-outline-variant">Power BI</span>
+</div>
+</div>
+<!-- Core Competencies -->
+<div class="p-xl border border-outline-variant bg-surface group hover:border-secondary transition-colors">
+<div class="mb-lg flex justify-between items-start">
+<span class="material-symbols-outlined text-[32px] text-primary" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<span class="font-label-caps text-on-surface-variant">02</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-md">Core Competencies</h3>
+<ul class="space-y-sm">
+<li class="font-body-md text-on-surface-variant flex items-center gap-sm">
+<span class="text-secondary">—</span> Data Science
+                            </li>
+<li class="font-body-md text-on-surface-variant flex items-center gap-sm">
+<span class="text-secondary">—</span> Data Engineering
+                            </li>
+<li class="font-body-md text-on-surface-variant flex items-center gap-sm">
+<span class="text-secondary">—</span> Business Analytics
+                            </li>
+</ul>
+</div>
+<!-- Certifications -->
+<div class="p-xl border border-outline-variant bg-surface group hover:border-secondary transition-colors">
+<div class="mb-lg flex justify-between items-start">
+<span class="material-symbols-outlined text-[32px] text-primary" style="font-variation-settings: 'FILL' 1;">military_tech</span>
+<span class="font-label-caps text-on-surface-variant">03</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-md">Certifications</h3>
+<div class="space-y-md">
+<div class="flex flex-col gap-xs">
+<span class="font-label-caps text-secondary">IBM PROFESSIONAL</span>
+<p class="font-body-md font-semibold text-primary">Introduction to Data Analytics (90.50%)</p>
+</div>
+<div class="flex flex-col gap-xs">
+<span class="font-label-caps text-secondary">TECHNICAL PROFICIENCY</span>
+<p class="font-body-md font-semibold text-primary">Excel Basics for Data Analysis</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Featured Project (STAR) -->
+<section class="py-xxl px-lg bg-surface-container-highest" id="projects">
+<div class="max-w-container-max mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-end mb-xxl gap-md">
+<div>
+<div class="font-label-caps text-secondary mb-sm">CASE STUDY</div>
+<h2 class="font-headline-md text-headline-md text-primary">Strategic Data Insights &amp; Business Optimization</h2>
+</div>
+<div class="font-label-caps px-md py-sm bg-primary text-on-primary">STAR METHODOLOGY</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- STAR Layout -->
+<div class="md:col-span-6 space-y-xl">
+<div class="reveal-on-scroll">
+<div class="font-label-caps text-on-surface-variant mb-xs">SITUATION</div>
+<p class="font-body-md text-on-surface-variant border-l-2 border-outline-variant pl-md">A hypothetical business scenario where operational efficiency was hindered by unorganized data silos, preventing timely decision-making and resource visibility.</p>
+</div>
+<div class="reveal-on-scroll">
+<div class="font-label-caps text-on-surface-variant mb-xs">TASK</div>
+<p class="font-body-md text-on-surface-variant border-l-2 border-outline-variant pl-md">Clean, analyze, and visualize historical data to identify bottlenecks and growth opportunities within the existing operational framework.</p>
+</div>
+<div class="reveal-on-scroll">
+<div class="font-label-caps text-on-surface-variant mb-xs">ACTION</div>
+<p class="font-body-md text-on-surface-variant border-l-2 border-outline-variant pl-md">Leveraged Excel for rigorous data cleaning and trend analysis; implemented structured query logic to streamline reporting and ensure data integrity across multiple parameters.</p>
+</div>
+<div class="reveal-on-scroll">
+<div class="font-label-caps text-secondary mb-xs font-bold">RESULT</div>
+<div class="p-md bg-white border border-secondary shadow-sm">
+<p class="font-body-md text-primary font-semibold">Identified a 15% improvement in resource allocation accuracy and delivered a decision-support dashboard for leadership.</p>
+</div>
+</div>
+</div>
+<!-- Project Visual -->
+<div class="md:col-span-6">
+<div class="relative h-full min-h-[400px] border border-outline-variant bg-white p-base">
+<div class="w-full h-full dot-grid opacity-10 absolute inset-0"></div>
+<div class="relative z-10 w-full h-full flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A clean, sophisticated data visualization dashboard shown on a sleek monitor. The dashboard features minimalist line charts with cyber blue strokes, organized bar graphs in primary slate blue, and a grid of performance metrics. The background of the visualization uses a light dot-grid pattern. The aesthetic is extremely professional, resembling a high-end enterprise analytics tool for executive reporting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEIn-loEA2-9GwbNBVWSaC0BSDIrz32He93gMCMgA4IXsHo1DOojZq8wnD-ucUb85rPIsgQyMHsj50J_SdVcSXy3ch4ALyB0AOvK7t9gthno6PSIS1csGbx-56vptSNwBjJeOr3ZsQdpN9lOSHuuomvAA2DRiojDTZq3TmvARp3K0H6DW8thf9IgzZFQrkux2PJvCnfAJ0uYSydQ9Q0iVMkPDv0Kn6aLYLGSH1zkyFcFvwO4ew1L3rpPAjEnvu2jMSIvnvfiuJC5Q"/>
+<div class="absolute bottom-md right-md p-md glass-card text-primary font-code-snippet">
+<div class="text-xs uppercase opacity-60">System Status</div>
+<div class="flex items-center gap-xs">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+                                        OPTIMIZED
+                                    </div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Value Proposition -->
+<section class="py-xxl px-lg text-center relative overflow-hidden">
+
+<div class="max-w-3xl mx-auto">
+<span class="material-symbols-outlined text-[48px] text-secondary mb-md">format_quote</span>
+<h2 class="font-headline-md text-headline-md text-primary italic mb-xl">
+                    "Transforming raw data into strategic assets. My unique blend of mathematical theory and management consulting training enables me to bridge the gap between complex data architectures and high-level business decisions."
+                </h2>
+<div class="font-label-caps text-on-surface-variant">THE EHAB VALUE PROPOSITION</div>
+</div>
+</section>
+<!-- Education -->
+<section class="py-xl px-lg border-y border-outline-variant">
+<div class="max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-center gap-md">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-[40px] text-primary">school</span>
+<div>
+<div class="font-label-caps text-on-surface-variant">EDUCATION</div>
+<div class="font-headline-sm text-headline-sm text-primary">Bachelor of Science (Mathematics)</div>
+</div>
+</div>
+<div class="text-right">
+<div class="font-body-md font-semibold text-primary">University of Khartoum</div>
+<div class="font-label-caps text-secondary">STATUS: ONGOING</div>
+</div>
+</div>
+</section>
+<!-- Contact/CTA -->
+<section class="py-xxl px-lg bg-primary text-on-primary" id="contact">
+<div class="max-w-container-max mx-auto text-center">
+<h2 class="font-display-lg text-display-lg-mobile md:text-display-lg mb-md">Ready to solve your business challenges with data?</h2>
+<p class="font-body-lg text-body-lg text-on-primary-container mb-xl">Let's connect and discuss how I can help your team derive more value from your data assets.</p>
+<div class="flex flex-col md:flex-row justify-center gap-md">
+<a class="inline-flex items-center justify-center gap-sm bg-secondary text-white px-xl py-md font-label-caps rounded-lg hover:bg-secondary-container transition-all" href="mailto:contact@ehab.analytics">
+<span class="material-symbols-outlined">mail</span>
+                        SEND AN EMAIL
+                    </a>
+<a class="inline-flex items-center justify-center gap-sm border border-on-primary-container text-on-primary-container px-xl py-md font-label-caps rounded-lg hover:border-white hover:text-white transition-all" href="#">
+<span class="material-symbols-outlined">link</span>
+                        LINKEDIN PROFILE
+                    </a>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container dark:bg-primary-container border-t border-outline-variant">
+<div class="max-w-container-max mx-auto px-lg py-xl flex flex-col md:flex-row justify-between items-center gap-md">
+<div class="text-headline-sm font-headline-sm text-primary">Ehab.Analytics</div>
+<div class="font-label-caps text-on-surface-variant">© 2024 Ehab Abdelrahman. All rights reserved.</div>
+<div class="flex gap-lg">
+<a class="font-label-caps text-on-surface-variant hover:text-secondary transition-colors" href="#">LinkedIn</a>
+<a class="font-label-caps text-on-surface-variant hover:text-secondary transition-colors" href="#">GitHub</a>
+<a class="font-label-caps text-on-surface-variant hover:text-secondary transition-colors" href="#">Email</a>
+</div>
+</div>
+</footer>
+<script>
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.2
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal-on-scroll').forEach((el) => observer.observe(el));
+
+        // Smooth reveal for sections
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-sm', 'bg-opacity-95', 'backdrop-blur-md');
+            } else {
+                nav.classList.remove('shadow-sm', 'bg-opacity-95', 'backdrop-blur-md');
+            }
+        });
+    </script>
+</body></html>
