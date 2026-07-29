@@ -5,7 +5,7 @@
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Ehab Abdelrahman | Portfolio</title>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Cairo:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <script id="tailwind-config">
@@ -125,20 +125,29 @@
             opacity: 1;
             transform: translateY(0);
         }
+        [lang="ar"] {
+            font-family: 'Cairo', sans-serif !important;
+        }
+        [lang="ar"] h1, [lang="ar"] h2, [lang="ar"] h3, [lang="ar"] .font-display-lg, [lang="ar"] .font-headline-md, [lang="ar"] .font-headline-sm {
+            font-family: 'Cairo', sans-serif !important;
+        }
     </style>
 </head>
 <body class="bg-surface text-on-surface font-body-md selection:bg-secondary-container selection:text-on-secondary-container">
 <!-- Top Navigation Bar -->
-<nav class="fixed top-0 w-full z-50 bg-surface border-b border-outline-variant flex justify-between items-center px-lg py-md max-w-container-max mx-auto left-0 right-0">
+<nav class="fixed top-0 w-full z-50 bg-surface border-b border-outline-variant flex justify-between items-center px-lg py-md max-w-container-max mx-auto inset-x-0">
 <div class="text-headline-sm font-bold text-primary">Ehab.Analytics</div>
 <div class="hidden md:flex gap-xl">
-<a class="font-body-md text-secondary border-b-2 border-secondary pb-1 cursor-pointer" href="#home">Home</a>
-<a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors duration-200 cursor-pointer" href="#summary">Summary</a>
-<a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors duration-200 cursor-pointer" href="#stack">Stack</a>
-<a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors duration-200 cursor-pointer" href="#projects">Projects</a>
-<a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors duration-200 cursor-pointer" href="#contact">Contact</a>
+<a class="font-body-md text-secondary border-b-2 border-secondary pb-1 cursor-pointer" data-i18n="nav_home" href="#home">Home</a>
+<a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors duration-200 cursor-pointer" data-i18n="nav_summary" href="#summary">Summary</a>
+<a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors duration-200 cursor-pointer" data-i18n="nav_stack" href="#stack">Stack</a>
+<a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors duration-200 cursor-pointer" data-i18n="nav_projects" href="#projects">Projects</a>
+<a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors duration-200 cursor-pointer" data-i18n="nav_contact" href="#contact">Contact</a>
 </div>
-<button class="bg-primary text-on-primary px-md py-sm font-label-caps uppercase tracking-wider rounded-lg transition-all active:scale-95">Download CV</button>
+<div class="flex items-center gap-md">
+<button class="text-on-surface-variant hover:text-secondary font-label-caps transition-colors" id="lang-toggle" onclick="toggleLanguage()">العربية</button>
+<button class="bg-primary text-on-primary px-md py-sm font-label-caps uppercase tracking-wider rounded-lg transition-all active:scale-95" data-i18n="nav_cv">Download CV</button>
+</div>
 </nav>
 <main>
 <!-- Hero Section -->
@@ -148,27 +157,27 @@
 <div class="max-w-container-max mx-auto w-full grid grid-cols-1 md:grid-cols-12 gap-gutter items-center">
 <div class="md:col-span-8">
 <h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-md leading-tight">
-                        Ehab Abdelrahman: Bridging Mathematical Logic with <span class="text-secondary">Data-Driven Results.</span>
+                        <span data-i18n="hero_title">Ehab Abdelrahman: Bridging Mathematical Logic with </span><span class="text-secondary" data-i18n="hero_title_accent">Data-Driven Results.</span>
 </h1>
-<p class="font-body-lg text-body-lg text-on-surface-variant mb-xl max-w-2xl">
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-xl max-w-2xl" data-i18n="hero_subtitle">
                         Data Analytics &amp; Engineering Enthusiast | Mathematics Student at University of Khartoum | IBM Certified Professional.
                     </p>
 <div class="flex flex-wrap gap-md">
 <a class="inline-flex items-center gap-sm bg-primary text-on-primary px-xl py-md font-label-caps rounded transition-all hover:bg-primary-container" href="#projects">
-                            View Projects
+                            <span data-i18n="hero_cta_view">View Projects</span>
                             <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
 </a>
 <div class="flex items-center gap-sm px-md py-sm border border-outline rounded font-label-caps text-on-surface-variant">
 <span class="material-symbols-outlined text-[20px]">verified</span>
-                            IBM CERTIFIED
+                            <span data-i18n="hero_certified">IBM CERTIFIED</span>
                         </div>
 </div>
 </div>
 <div class="md:col-span-4 hidden md:block">
 <div class="relative w-full aspect-square border border-outline-variant p-md">
-<div class="absolute -top-4 -left-4 w-12 h-12 border-t-2 border-l-2 border-secondary"></div>
-<div class="absolute -bottom-4 -right-4 w-12 h-12 border-b-2 border-r-2 border-secondary"></div>
-<img class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700" data-alt="A professional, high-end corporate headshot of a young male professional in a minimalist setting. He is wearing a modern charcoal suit with a crisp white shirt. The background is a soft-focus architectural glass wall with bright, natural lighting. The overall style is clean, technical, and authoritative, using a cool blue and slate color palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnJV_X1QV34J4zC1mHT8i19P3ih-ie0YUoyEkqR3ed8PCtwzbkj1M5yIh0RQvmAzANhq9SZKC1kRq6jcSTPVdn9jx4sEI31YQGel8j809kbOtjXlqMJ_nb8QaKF7uHQIla3NqEpf8sstlaS_3h6jLS_O63-JopbwPvBomU5Lifomc1pigLTbdI8HSA3OoNkISCcTPucOdFwcylBXcCJLMpnazlyJb2Op5j8o0G0X9yxdrVWjbMHG1fu3h3LyjqD-vU0zIqbJIgEkE"/>
+<div class="absolute -top-4 -start-4 w-12 h-12 border-t-2 border-s-2 border-secondary"></div>
+<div class="absolute -bottom-4 -end-4 w-12 h-12 border-b-2 border-e-2 border-secondary"></div>
+<img class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700" alt="A professional, high-end corporate headshot of a young male professional in a minimalist setting. He is wearing a modern charcoal suit with a crisp white shirt. The background is a soft-focus architectural glass wall with bright, natural lighting. The overall style is clean, technical, and authoritative, using a cool blue and slate color palette." data-i18n-alt="hero_img_alt" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnJV_X1QV34J4zC1mHT8i19P3ih-ie0YUoyEkqR3ed8PCtwzbkj1M5yIh0RQvmAzANhq9SZKC1kRq6jcSTPVdn9jx4sEI31YQGel8j809kbOtjXlqMJ_nb8QaKF7uHQIla3NqEpf8sstlaS_3h6jLS_O63-JopbwPvBomU5Lifomc1pigLTbdI8HSA3OoNkISCcTPucOdFwcylBXcCJLMpnazlyJb2Op5j8o0G0X9yxdrVWjbMHG1fu3h3LyjqD-vU0zIqbJIgEkE"/>
 </div>
 </div>
 </div>
@@ -178,11 +187,11 @@
 <div class="max-w-container-max mx-auto">
 <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
 <div class="md:col-span-4">
-<div class="font-label-caps text-secondary mb-sm">— PROFESSIONAL SUMMARY</div>
-<h2 class="font-headline-md text-headline-md text-primary">The Mathematical Advantage</h2>
+<div class="font-label-caps text-secondary mb-sm" data-i18n="summary_label">— PROFESSIONAL SUMMARY</div>
+<h2 class="font-headline-md text-headline-md text-primary" data-i18n="summary_title">The Mathematical Advantage</h2>
 </div>
 <div class="md:col-span-8">
-<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed" data-i18n="summary_text">
                             Mathematical scientist in training with a deep passion for unlocking business value through data engineering and predictive analytics. Combining a rigorous mathematical background with advanced technical certifications to deliver actionable insights.
                         </p>
 </div>
@@ -193,8 +202,8 @@
 <section class="py-xxl px-lg" id="stack">
 <div class="max-w-container-max mx-auto">
 <div class="text-center mb-xxl">
-<div class="font-label-caps text-secondary mb-sm">TECHNICAL ARCHITECTURE</div>
-<h2 class="font-headline-md text-headline-md text-primary">Tooling &amp; Competencies</h2>
+<div class="font-label-caps text-secondary mb-sm" data-i18n="stack_label">TECHNICAL ARCHITECTURE</div>
+<h2 class="font-headline-md text-headline-md text-primary" data-i18n="stack_title">Tooling &amp; Competencies</h2>
 </div>
 <div class="grid grid-cols-1 md:grid-cols-3 gap-xl">
 <!-- Languages & Tools -->
@@ -203,7 +212,7 @@
 <span class="material-symbols-outlined text-[32px] text-primary" style="font-variation-settings: 'FILL' 1;">terminal</span>
 <span class="font-label-caps text-on-surface-variant">01</span>
 </div>
-<h3 class="font-headline-sm text-headline-sm text-primary mb-md">Languages &amp; Tools</h3>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-md" data-i18n="stack_languages_title">Languages &amp; Tools</h3>
 <div class="flex flex-wrap gap-xs">
 <span class="px-sm py-1 bg-surface-container text-on-surface font-code-snippet rounded border border-outline-variant">Python</span>
 <span class="px-sm py-1 bg-surface-container text-on-surface font-code-snippet rounded border border-outline-variant">SQL</span>
@@ -217,16 +226,16 @@
 <span class="material-symbols-outlined text-[32px] text-primary" style="font-variation-settings: 'FILL' 1;">analytics</span>
 <span class="font-label-caps text-on-surface-variant">02</span>
 </div>
-<h3 class="font-headline-sm text-headline-sm text-primary mb-md">Core Competencies</h3>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-md" data-i18n="stack_competencies_title">Core Competencies</h3>
 <ul class="space-y-sm">
 <li class="font-body-md text-on-surface-variant flex items-center gap-sm">
-<span class="text-secondary">—</span> Data Science
+<span class="text-secondary">—</span> <span data-i18n="stack_competency_1">Data Science</span>
                             </li>
 <li class="font-body-md text-on-surface-variant flex items-center gap-sm">
-<span class="text-secondary">—</span> Data Engineering
+<span class="text-secondary">—</span> <span data-i18n="stack_competency_2">Data Engineering</span>
                             </li>
 <li class="font-body-md text-on-surface-variant flex items-center gap-sm">
-<span class="text-secondary">—</span> Business Analytics
+<span class="text-secondary">—</span> <span data-i18n="stack_competency_3">Business Analytics</span>
                             </li>
 </ul>
 </div>
@@ -236,15 +245,15 @@
 <span class="material-symbols-outlined text-[32px] text-primary" style="font-variation-settings: 'FILL' 1;">military_tech</span>
 <span class="font-label-caps text-on-surface-variant">03</span>
 </div>
-<h3 class="font-headline-sm text-headline-sm text-primary mb-md">Certifications</h3>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-md" data-i18n="stack_certifications_title">Certifications</h3>
 <div class="space-y-md">
 <div class="flex flex-col gap-xs">
-<span class="font-label-caps text-secondary">IBM PROFESSIONAL</span>
-<p class="font-body-md font-semibold text-primary">Introduction to Data Analytics (90.50%)</p>
+<span class="font-label-caps text-secondary" data-i18n="cert_ibm">IBM PROFESSIONAL</span>
+<p class="font-body-md font-semibold text-primary" data-i18n="cert_intro">Introduction to Data Analytics (90.50%)</p>
 </div>
 <div class="flex flex-col gap-xs">
-<span class="font-label-caps text-secondary">TECHNICAL PROFICIENCY</span>
-<p class="font-body-md font-semibold text-primary">Excel Basics for Data Analysis</p>
+<span class="font-label-caps text-secondary" data-i18n="cert_tech">TECHNICAL PROFICIENCY</span>
+<p class="font-body-md font-semibold text-primary" data-i18n="cert_excel">Excel Basics for Data Analysis</p>
 </div>
 </div>
 </div>
@@ -256,30 +265,30 @@
 <div class="max-w-container-max mx-auto">
 <div class="flex flex-col md:flex-row justify-between items-end mb-xxl gap-md">
 <div>
-<div class="font-label-caps text-secondary mb-sm">CASE STUDY</div>
-<h2 class="font-headline-md text-headline-md text-primary">Strategic Data Insights &amp; Business Optimization</h2>
+<div class="font-label-caps text-secondary mb-sm" data-i18n="project_label">CASE STUDY</div>
+<h2 class="font-headline-md text-headline-md text-primary" data-i18n="project_title">Strategic Data Insights &amp; Business Optimization</h2>
 </div>
-<div class="font-label-caps px-md py-sm bg-primary text-on-primary">STAR METHODOLOGY</div>
+<div class="font-label-caps px-md py-sm bg-primary text-on-primary" data-i18n="project_method">STAR METHODOLOGY</div>
 </div>
 <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
 <!-- STAR Layout -->
 <div class="md:col-span-6 space-y-xl">
 <div class="reveal-on-scroll">
-<div class="font-label-caps text-on-surface-variant mb-xs">SITUATION</div>
-<p class="font-body-md text-on-surface-variant border-l-2 border-outline-variant pl-md">A hypothetical business scenario where operational efficiency was hindered by unorganized data silos, preventing timely decision-making and resource visibility.</p>
+<div class="font-label-caps text-on-surface-variant mb-xs" data-i18n="project_situation_title">SITUATION</div>
+<p class="font-body-md text-on-surface-variant border-s-2 border-outline-variant ps-md" data-i18n="project_situation_text">A hypothetical business scenario where operational efficiency was hindered by unorganized data silos, preventing timely decision-making and resource visibility.</p>
 </div>
 <div class="reveal-on-scroll">
-<div class="font-label-caps text-on-surface-variant mb-xs">TASK</div>
-<p class="font-body-md text-on-surface-variant border-l-2 border-outline-variant pl-md">Clean, analyze, and visualize historical data to identify bottlenecks and growth opportunities within the existing operational framework.</p>
+<div class="font-label-caps text-on-surface-variant mb-xs" data-i18n="project_task_title">TASK</div>
+<p class="font-body-md text-on-surface-variant border-s-2 border-outline-variant ps-md" data-i18n="project_task_text">Clean, analyze, and visualize historical data to identify bottlenecks and growth opportunities within the existing operational framework.</p>
 </div>
 <div class="reveal-on-scroll">
-<div class="font-label-caps text-on-surface-variant mb-xs">ACTION</div>
-<p class="font-body-md text-on-surface-variant border-l-2 border-outline-variant pl-md">Leveraged Excel for rigorous data cleaning and trend analysis; implemented structured query logic to streamline reporting and ensure data integrity across multiple parameters.</p>
+<div class="font-label-caps text-on-surface-variant mb-xs" data-i18n="project_action_title">ACTION</div>
+<p class="font-body-md text-on-surface-variant border-s-2 border-outline-variant ps-md" data-i18n="project_action_text">Leveraged Excel for rigorous data cleaning and trend analysis; implemented structured query logic to streamline reporting and ensure data integrity across multiple parameters.</p>
 </div>
 <div class="reveal-on-scroll">
-<div class="font-label-caps text-secondary mb-xs font-bold">RESULT</div>
+<div class="font-label-caps text-secondary mb-xs font-bold" data-i18n="project_result_title">RESULT</div>
 <div class="p-md bg-white border border-secondary shadow-sm">
-<p class="font-body-md text-primary font-semibold">Identified a 15% improvement in resource allocation accuracy and delivered a decision-support dashboard for leadership.</p>
+<p class="font-body-md text-primary font-semibold" data-i18n="project_result_text">Identified a 15% improvement in resource allocation accuracy and delivered a decision-support dashboard for leadership.</p>
 </div>
 </div>
 </div>
@@ -288,12 +297,12 @@
 <div class="relative h-full min-h-[400px] border border-outline-variant bg-white p-base">
 <div class="w-full h-full dot-grid opacity-10 absolute inset-0"></div>
 <div class="relative z-10 w-full h-full flex items-center justify-center overflow-hidden">
-<img class="w-full h-full object-cover" data-alt="A clean, sophisticated data visualization dashboard shown on a sleek monitor. The dashboard features minimalist line charts with cyber blue strokes, organized bar graphs in primary slate blue, and a grid of performance metrics. The background of the visualization uses a light dot-grid pattern. The aesthetic is extremely professional, resembling a high-end enterprise analytics tool for executive reporting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEIn-loEA2-9GwbNBVWSaC0BSDIrz32He93gMCMgA4IXsHo1DOojZq8wnD-ucUb85rPIsgQyMHsj50J_SdVcSXy3ch4ALyB0AOvK7t9gthno6PSIS1csGbx-56vptSNwBjJeOr3ZsQdpN9lOSHuuomvAA2DRiojDTZq3TmvARp3K0H6DW8thf9IgzZFQrkux2PJvCnfAJ0uYSydQ9Q0iVMkPDv0Kn6aLYLGSH1zkyFcFvwO4ew1L3rpPAjEnvu2jMSIvnvfiuJC5Q"/>
-<div class="absolute bottom-md right-md p-md glass-card text-primary font-code-snippet">
-<div class="text-xs uppercase opacity-60">System Status</div>
+<img class="w-full h-full object-cover" alt="A clean, sophisticated data visualization dashboard shown on a sleek monitor. The dashboard features minimalist line charts with cyber blue strokes, organized bar graphs in primary slate blue, and a grid of performance metrics. The background of the visualization uses a light dot-grid pattern. The aesthetic is extremely professional, resembling a high-end enterprise analytics tool for executive reporting." data-i18n-alt="project_img_alt" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEIn-loEA2-9GwbNBVWSaC0BSDIrz32He93gMCMgA4IXsHo1DOojZq8wnD-ucUb85rPIsgQyMHsj50J_SdVcSXy3ch4ALyB0AOvK7t9gthno6PSIS1csGbx-56vptSNwBjJeOr3ZsQdpN9lOSHuuomvAA2DRiojDTZq3TmvARp3K0H6DW8thf9IgzZFQrkux2PJvCnfAJ0uYSydQ9Q0iVMkPDv0Kn6aLYLGSH1zkyFcFvwO4ew1L3rpPAjEnvu2jMSIvnvfiuJC5Q"/>
+<div class="absolute bottom-md end-md p-md glass-card text-primary font-code-snippet">
+<div class="text-xs uppercase opacity-60" data-i18n="project_status_label">System Status</div>
 <div class="flex items-center gap-xs">
 <span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
-                                        OPTIMIZED
+                                        <span data-i18n="project_status_text">OPTIMIZED</span>
                                     </div>
 </div>
 </div>
@@ -307,10 +316,10 @@
 
 <div class="max-w-3xl mx-auto">
 <span class="material-symbols-outlined text-[48px] text-secondary mb-md">format_quote</span>
-<h2 class="font-headline-md text-headline-md text-primary italic mb-xl">
+<h2 class="font-headline-md text-headline-md text-primary italic mb-xl" data-i18n="value_text">
                     "Transforming raw data into strategic assets. My unique blend of mathematical theory and management consulting training enables me to bridge the gap between complex data architectures and high-level business decisions."
                 </h2>
-<div class="font-label-caps text-on-surface-variant">THE EHAB VALUE PROPOSITION</div>
+<div class="font-label-caps text-on-surface-variant" data-i18n="value_label">THE EHAB VALUE PROPOSITION</div>
 </div>
 </section>
 <!-- Education -->
@@ -319,29 +328,29 @@
 <div class="flex items-center gap-md">
 <span class="material-symbols-outlined text-[40px] text-primary">school</span>
 <div>
-<div class="font-label-caps text-on-surface-variant">EDUCATION</div>
-<div class="font-headline-sm text-headline-sm text-primary">Bachelor of Science (Mathematics)</div>
+<div class="font-label-caps text-on-surface-variant" data-i18n="edu_label">EDUCATION</div>
+<div class="font-headline-sm text-headline-sm text-primary" data-i18n="edu_degree">Bachelor of Science (Mathematics)</div>
 </div>
 </div>
-<div class="text-right">
-<div class="font-body-md font-semibold text-primary">University of Khartoum</div>
-<div class="font-label-caps text-secondary">STATUS: ONGOING</div>
+<div class="text-end">
+<div class="font-body-md font-semibold text-primary" data-i18n="edu_university">University of Khartoum</div>
+<div class="font-label-caps text-secondary" data-i18n="edu_status">STATUS: ONGOING</div>
 </div>
 </div>
 </section>
 <!-- Contact/CTA -->
 <section class="py-xxl px-lg bg-primary text-on-primary" id="contact">
 <div class="max-w-container-max mx-auto text-center">
-<h2 class="font-display-lg text-display-lg-mobile md:text-display-lg mb-md">Ready to solve your business challenges with data?</h2>
-<p class="font-body-lg text-body-lg text-on-primary-container mb-xl">Let's connect and discuss how I can help your team derive more value from your data assets.</p>
+<h2 class="font-display-lg text-display-lg-mobile md:text-display-lg mb-md" data-i18n="contact_title">Ready to solve your business challenges with data?</h2>
+<p class="font-body-lg text-body-lg text-on-primary-container mb-xl" data-i18n="contact_subtitle">Let's connect and discuss how I can help your team derive more value from your data assets.</p>
 <div class="flex flex-col md:flex-row justify-center gap-md">
 <a class="inline-flex items-center justify-center gap-sm bg-secondary text-white px-xl py-md font-label-caps rounded-lg hover:bg-secondary-container transition-all" href="mailto:contact@ehab.analytics">
 <span class="material-symbols-outlined">mail</span>
-                        SEND AN EMAIL
+                        <span data-i18n="contact_email">SEND AN EMAIL</span>
                     </a>
 <a class="inline-flex items-center justify-center gap-sm border border-on-primary-container text-on-primary-container px-xl py-md font-label-caps rounded-lg hover:border-white hover:text-white transition-all" href="#">
 <span class="material-symbols-outlined">link</span>
-                        LINKEDIN PROFILE
+                        <span data-i18n="contact_linkedin">LINKEDIN PROFILE</span>
                     </a>
 </div>
 </div>
@@ -351,11 +360,11 @@
 <footer class="bg-surface-container dark:bg-primary-container border-t border-outline-variant">
 <div class="max-w-container-max mx-auto px-lg py-xl flex flex-col md:flex-row justify-between items-center gap-md">
 <div class="text-headline-sm font-headline-sm text-primary">Ehab.Analytics</div>
-<div class="font-label-caps text-on-surface-variant">© 2024 Ehab Abdelrahman. All rights reserved.</div>
+<div class="font-label-caps text-on-surface-variant" data-i18n="footer_rights">© 2024 Ehab Abdelrahman. All rights reserved.</div>
 <div class="flex gap-lg">
-<a class="font-label-caps text-on-surface-variant hover:text-secondary transition-colors" href="#">LinkedIn</a>
-<a class="font-label-caps text-on-surface-variant hover:text-secondary transition-colors" href="#">GitHub</a>
-<a class="font-label-caps text-on-surface-variant hover:text-secondary transition-colors" href="#">Email</a>
+<a class="font-label-caps text-on-surface-variant hover:text-secondary transition-colors" data-i18n="footer_linkedin" href="#">LinkedIn</a>
+<a class="font-label-caps text-on-surface-variant hover:text-secondary transition-colors" data-i18n="footer_github" href="#">GitHub</a>
+<a class="font-label-caps text-on-surface-variant hover:text-secondary transition-colors" data-i18n="footer_email" href="#">Email</a>
 </div>
 </div>
 </footer>
@@ -383,6 +392,160 @@
             } else {
                 nav.classList.remove('shadow-sm', 'bg-opacity-95', 'backdrop-blur-md');
             }
+        });
+
+        // Translation Logic
+        const translations = {
+            en: {
+                nav_home: "Home",
+                nav_summary: "Summary",
+                nav_stack: "Stack",
+                nav_projects: "Projects",
+                nav_contact: "Contact",
+                nav_cv: "Download CV",
+                hero_title: "Ehab Abdelrahman: Bridging Mathematical Logic with ",
+                hero_title_accent: "Data-Driven Results.",
+                hero_subtitle: "Data Analytics & Engineering Enthusiast | Mathematics Student at University of Khartoum | IBM Certified Professional.",
+                hero_cta_view: "View Projects",
+                hero_certified: "IBM CERTIFIED",
+                hero_img_alt: "A professional, high-end corporate headshot of a young male professional in a minimalist setting. He is wearing a modern charcoal suit with a crisp white shirt. The background is a soft-focus architectural glass wall with bright, natural lighting. The overall style is clean, technical, and authoritative, using a cool blue and slate color palette.",
+                summary_label: "— PROFESSIONAL SUMMARY",
+                summary_title: "The Mathematical Advantage",
+                summary_text: "Mathematical scientist in training with a deep passion for unlocking business value through data engineering and predictive analytics. Combining a rigorous mathematical background with advanced technical certifications to deliver actionable insights.",
+                stack_label: "TECHNICAL ARCHITECTURE",
+                stack_title: "Tooling & Competencies",
+                stack_languages_title: "Languages & Tools",
+                stack_competencies_title: "Core Competencies",
+                stack_competency_1: "Data Science",
+                stack_competency_2: "Data Engineering",
+                stack_competency_3: "Business Analytics",
+                stack_certifications_title: "Certifications",
+                cert_ibm: "IBM PROFESSIONAL",
+                cert_intro: "Introduction to Data Analytics (90.50%)",
+                cert_tech: "TECHNICAL PROFICIENCY",
+                cert_excel: "Excel Basics for Data Analysis",
+                project_label: "CASE STUDY",
+                project_title: "Strategic Data Insights & Business Optimization",
+                project_method: "STAR METHODOLOGY",
+                project_situation_title: "SITUATION",
+                project_situation_text: "A hypothetical business scenario where operational efficiency was hindered by unorganized data silos, preventing timely decision-making and resource visibility.",
+                project_task_title: "TASK",
+                project_task_text: "Clean, analyze, and visualize historical data to identify bottlenecks and growth opportunities within the existing operational framework.",
+                project_action_title: "ACTION",
+                project_action_text: "Leveraged Excel for rigorous data cleaning and trend analysis; implemented structured query logic to streamline reporting and ensure data integrity across multiple parameters.",
+                project_result_title: "RESULT",
+                project_result_text: "Identified a 15% improvement in resource allocation accuracy and delivered a decision-support dashboard for leadership.",
+                project_img_alt: "A clean, sophisticated data visualization dashboard shown on a sleek monitor. The dashboard features minimalist line charts with cyber blue strokes, organized bar graphs in primary slate blue, and a grid of performance metrics. The background of the visualization uses a light dot-grid pattern. The aesthetic is extremely professional, resembling a high-end enterprise analytics tool for executive reporting.",
+                project_status_label: "System Status",
+                project_status_text: "OPTIMIZED",
+                value_text: "\"Transforming raw data into strategic assets. My unique blend of mathematical theory and management consulting training enables me to bridge the gap between complex data architectures and high-level business decisions.\"",
+                value_label: "THE EHAB VALUE PROPOSITION",
+                edu_label: "EDUCATION",
+                edu_degree: "Bachelor of Science (Mathematics)",
+                edu_university: "University of Khartoum",
+                edu_status: "STATUS: ONGOING",
+                contact_title: "Ready to solve your business challenges with data?",
+                contact_subtitle: "Let's connect and discuss how I can help your team derive more value from your data assets.",
+                contact_email: "SEND AN EMAIL",
+                contact_linkedin: "LINKEDIN PROFILE",
+                footer_rights: "© 2024 Ehab Abdelrahman. All rights reserved.",
+                footer_linkedin: "LinkedIn",
+                footer_github: "GitHub",
+                footer_email: "Email"
+            },
+            ar: {
+                nav_home: "الرئيسية",
+                nav_summary: "ملخص",
+                nav_stack: "المهارات",
+                nav_projects: "المشاريع",
+                nav_contact: "تواصل معي",
+                nav_cv: "تحميل السيرة الذاتية",
+                hero_title: "إيهاب عبد الرحمن: الربط بين المنطق الرياضي و",
+                hero_title_accent: "النتائج القائمة على البيانات.",
+                hero_subtitle: "متحمس لتحليل وهندسة البيانات | طالب رياضيات بجامعة الخرطوم | محترف معتمد من IBM.",
+                hero_cta_view: "عرض المشاريع",
+                hero_certified: "معتمد من IBM",
+                hero_img_alt: "صورة احترافية عالية الجودة لشاب مهني في إعداد بسيط. يرتدي بدلة عصرية باللون الفحمي مع قميص أبيض ناصع. الخلفية عبارة عن جدار زجاجي معماري بتركيز ناعم مع إضاءة طبيعية مشرقة. الأسلوب العام نظيف وتقني وموثوق، باستخدام لوحة ألوان زرقاء ورمادية باردة.",
+                summary_label: "— ملخص مهني",
+                summary_title: "الميزة الرياضية",
+                summary_text: "عالم رياضيات قيد التدريب لديه شغف عميق لاستخراج قيمة الأعمال من خلال هندسة البيانات والتحليلات التنبؤية. يجمع بين خلفية رياضية صارمة وشهادات تقنية متقدمة لتقديم رؤى قابلة للتنفيذ.",
+                stack_label: "البنية التقنية",
+                stack_title: "الأدوات والكفاءات",
+                stack_languages_title: "اللغات والأدوات",
+                stack_competencies_title: "الكفاءات الأساسية",
+                stack_competency_1: "علم البيانات",
+                stack_competency_2: "هندسة البيانات",
+                stack_competency_3: "تحليل الأعمال",
+                stack_certifications_title: "الشهادات",
+                cert_ibm: "شهادة IBM المهنية",
+                cert_intro: "مقدمة في تحليل البيانات (90.50%)",
+                cert_tech: "الكفاءة التقنية",
+                cert_excel: "أساسيات إكسيل لتحليل البيانات",
+                project_label: "دراسة حالة",
+                project_title: "رؤى البيانات الاستراتيجية وتحسين الأعمال",
+                project_method: "منهجية STAR",
+                project_situation_title: "الموقف",
+                project_situation_text: "سيناريو عمل افتراضي حيث تعرقلت الكفاءة التشغيلية بسبب صوامع البيانات غير المنظمة، مما منع اتخاذ القرار في الوقت المناسب ووضوح الموارد.",
+                project_task_title: "المهمة",
+                project_task_text: "تنظيف وتحليل وتصور البيانات التاريخية لتحديد الاختناقات وفرص النمو ضمن الإطار التشغيلي الحالي.",
+                project_action_title: "الإجراء",
+                project_action_text: "تم استخدام إكسيل للتنظيف الصارم للبيانات وتحليل الاتجاهات؛ وتنفيذ منطق الاستعلام المهيكل لتبسيط التقارير وضمان سلامة البيانات عبر معايير متعددة.",
+                project_result_title: "النتيجة",
+                project_result_text: "تم تحديد تحسن بنسبة 15% في دقة تخصيص الموارد وتقديم لوحة معلومات لدعم القرار للقيادة.",
+                project_img_alt: "لوحة تحليل بيانات نظيفة ومتطورة معروضة على شاشة أنيقة. تتميز لوحة المعلومات بمخططات خطية بسيطة بضربات زرقاء سيبرانية، ورسوم بيانية شريطية منظمة باللون الأزرق الصخري الأساسي، وشبكة من مقاييس الأداء. تستخدم الخلفية نمط شبكة نقطية خفيفة. الجمالية احترافية للغاية، تشبه أداة تحليل مؤسسية راقية لتقارير الإدارة التنفيذية.",
+                project_status_label: "حالة النظام",
+                project_status_text: "مُحسن",
+                value_text: "\"تحويل البيانات الخام إلى أصول استراتيجية. مزيجي الفريد من النظرية الرياضية والتدريب على الاستشارات الإدارية يمكنني من سد الفجوة بين بنيات البيانات المعقدة وقرارات الأعمال عالية المستوى.\"",
+                value_label: "قيمة إيهاب المضافة",
+                edu_label: "التعليم",
+                edu_degree: "بكالوريوس العلوم (الرياضيات)",
+                edu_university: "جامعة الخرطوم",
+                edu_status: "الحالة: مستمر",
+                contact_title: "هل أنت مستعد لحل تحديات عملك بالبيانات؟",
+                contact_subtitle: "دعنا نتواصل ونناقش كيف يمكنني مساعدتك وفريقك في استخلاص قيمة أكبر من أصول البيانات الخاصة بك.",
+                contact_email: "إرسال بريد إلكتروني",
+                contact_linkedin: "الملف الشخصي على LinkedIn",
+                footer_rights: "© 2024 إيهاب عبد الرحمن. جميع الحقوق محفوظة.",
+                footer_linkedin: "LinkedIn",
+                footer_github: "GitHub",
+                footer_email: "البريد الإلكتروني"
+            }
+        };
+
+        function setLanguage(lang) {
+            document.documentElement.lang = lang;
+            document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang][key]) {
+                    el.textContent = translations[lang][key];
+                }
+            });
+
+            document.querySelectorAll('[data-i18n-alt]').forEach(el => {
+                const key = el.getAttribute('data-i18n-alt');
+                if (translations[lang][key]) {
+                    el.setAttribute('alt', translations[lang][key]);
+                }
+            });
+
+            const toggleBtn = document.getElementById('lang-toggle');
+            toggleBtn.innerText = lang === 'en' ? 'العربية' : 'English';
+
+            localStorage.setItem('preferredLang', lang);
+        }
+
+        function toggleLanguage() {
+            const currentLang = document.documentElement.lang || 'en';
+            const newLang = currentLang === 'en' ? 'ar' : 'en';
+            setLanguage(newLang);
+        }
+
+        // Initialize language
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('preferredLang') || 'en';
+            setLanguage(savedLang);
         });
     </script>
 </body></html>
